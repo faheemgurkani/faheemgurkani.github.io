@@ -83,7 +83,7 @@ export function GitHubHeatmap() {
   const total = calendar?.total ?? 0
 
   return (
-    <div className="window-frame signal-frame">
+    <div className="window-frame signal-frame heatmap-frame">
       <div className="window-header">
         <span>GH_CONTRIBUTION_MAP.DAT</span>
         <WindowControls />

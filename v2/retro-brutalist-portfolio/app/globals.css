@@ -39,7 +39,7 @@
   --sidebar-ring: oklch(0.708 0 0);
 
   /* Added retro portfolio theme variables */
-  --bg-color: #0d0d0d;
+  --bg-color: #000000;
   --surface: #1a1a1a;
   --accent-retro: #737373;
   --text-primary: #ffffff;
@@ -148,12 +148,6 @@
     font-family:
       var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace !important;
     overflow-x: clip;
-    background-image: radial-gradient(
-      circle,
-      rgb(51, 51, 51) 1px,
-      transparent 1px
-    );
-    background-size: 30px 30px;
   }
 }
 
@@ -1010,23 +1004,26 @@ a.sidebar-info-value:hover {
   margin-bottom: 0;
 }
 
+.about-section > .section-title {
+  margin-bottom: 27px;
+}
+
 .about-intro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
   gap: 20px;
-  align-items: center;
+  align-items: start;
 }
 
-.about-intro-spotify {
+.about-intro-presence {
   min-width: 0;
-  margin-top: 27px;
 }
 
-.about-intro-spotify .signal-frame {
+.about-intro-presence .signal-frame {
   height: auto;
 }
 
-.about-intro-spotify .signal-frame-body {
+.about-intro-presence .signal-frame-body {
   padding: 12px;
   gap: 10px;
 }
@@ -1162,6 +1159,15 @@ a.sidebar-info-value:hover {
   gap: 20px;
 }
 
+/* Experience section spacing (experience-section.tsx only) */
+.experience-section.section-stack {
+  gap: 40px; /* between h2 ↔ Jobs, Jobs ↔ Societies, Societies ↔ Volunteer */
+}
+
+.experience-section > .section-title {
+  margin-bottom: 0; /* stacks with gap above → total h2 → first block = gap (40px) */
+}
+
 .experience-group {
   display: flex;
   flex-direction: column;
@@ -1170,6 +1176,13 @@ a.sidebar-info-value:hover {
 
 .experience-group .subsection-title {
   margin-bottom: 0;
+}
+
+.subsection-heading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .timeline-item {
@@ -1292,6 +1305,12 @@ a.sidebar-info-value:hover {
   font-weight: 700;
   margin-bottom: 4px;
   line-height: 1.35;
+}
+
+.timeline-nested-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
 }
 
 .timeline-nested-period {
@@ -1705,33 +1724,57 @@ a.sidebar-info-value:hover {
   color: var(--accent-retro);
 }
 
+.heatmap-frame.window-frame {
+  padding: 4px;
+}
+
+.heatmap-frame.signal-frame {
+  height: auto;
+}
+
+.heatmap-frame .signal-frame-body {
+  flex: 0 0 auto;
+  gap: 10px;
+  padding: 12px 12px 8px;
+}
+
 .heatmap-wrap {
   width: 100%;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 0;
+}
+
+.heatmap-wrap .react-activity-calendar {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 0;
+  gap: 7px !important;
+  color: var(--text-secondary);
+  font-family:
+    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+.heatmap-wrap .react-activity-calendar__footer {
+  margin: 0;
+  padding: 13px 0 4px;
+  line-height: normal;
 }
 
 .heatmap-loading {
   min-height: 140px;
 }
 
-.heatmap-wrap .react-activity-calendar {
-  width: 100%;
-  max-width: 100%;
-  color: var(--text-secondary);
-  font-family:
-    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
-}
-
 .heatmap-wrap .react-activity-calendar__scroll-container {
   padding-bottom: 0;
   overflow: visible;
   width: 100%;
+  line-height: 0;
 }
 
 .heatmap-wrap .react-activity-calendar__calendar {
   display: block;
   max-width: 100%;
+  vertical-align: top;
 }
 
 .heatmap-wrap rect {
@@ -1775,24 +1818,52 @@ a.sidebar-info-value:hover {
   fill: var(--surface);
 }
 
-.spotify-frame-body {
+.presence-frame-body {
   justify-content: space-between;
 }
 
-.spotify-widget-link {
-  display: block;
-  border: 2px solid var(--border-color);
-  background: #0d0d0d;
-  transition: 0.25s;
+.presence-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.spotify-widget-link:hover {
+.presence-widget-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family:
+    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.presence-frame-body .presence-divider {
+  flex-shrink: 0;
+  width: 100%;
+  /* margin: 11px 0; */
+  margin-top: 11px;
+  margin-bottom: 7px;
+}
+
+.presence-widget-frame {
+  transition: 0.3s;
+}
+
+.presence-widget-frame:hover {
   border-color: var(--accent-retro);
-  box-shadow: 4px 4px 0 var(--accent-retro);
-  transform: translateY(-2px);
+  transform: translateY(-5px);
+  box-shadow: 8px 8px 0px var(--accent-retro);
 }
 
-.spotify-widget-img {
+.presence-widget-link {
+  display: block;
+  background: var(--surface);
+  transition: 0.3s;
+}
+
+.presence-widget-img {
   display: block;
   width: 100%;
   height: auto;
@@ -2522,6 +2593,7 @@ footer {
   }
 
   .sidebar-portrait:hover,
+  .presence-widget-frame:hover,
   .sidebar-dropdown:hover {
     transform: translateY(-3px);
     box-shadow: 4px 4px 0px var(--accent-retro);

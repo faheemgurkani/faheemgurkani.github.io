@@ -128,15 +128,6 @@ export function ContactSection() {
 
       <footer className="contact-footer">
         <div className="footer-logo">
-          <p
-            style={{
-              color: "var(--accent-retro)",
-              fontSize: "0.8rem",
-              marginBottom: "10px",
-            }}
-          >
-            END_OF_PAGE
-          </p>
           <h2>
             Faheem.dev
             <br />

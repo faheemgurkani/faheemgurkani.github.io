@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { blogData } from "@/lib/portfolio-data"
+import { BLOG_PLATFORM_LINKS, blogData } from "@/lib/portfolio-data"
+import { ExternalSiblingLink } from "@/components/external-sibling-link"
 import { fetchLiveBlogPosts, type BlogPost } from "@/lib/blog"
 
 const REFRESH_MS = 10 * 60 * 1000
@@ -58,7 +59,17 @@ export function BlogSection() {
 
   return (
     <div className="section-stack">
-      <h2 className="section-title">System Logs</h2>
+      <header className="section-heading-block">
+        <h2 className="section-title">Blogs</h2>
+        {BLOG_PLATFORM_LINKS.map((link) => (
+          <ExternalSiblingLink
+            key={link.href}
+            href={link.href}
+            label={link.label}
+            hint={link.hint}
+          />
+        ))}
+      </header>
 
       {loading && posts.length === 0 ? (
         <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>

@@ -1,8 +1,25 @@
 {
-  "fetchedAt": "2026-07-15T22:28:53.187Z",
+  "fetchedAt": "2026-09-13T18:25:38.546Z",
   "posts": [
     {
       "code": "LOG_001",
+      "title": "The KV Cache Is the Interface",
+      "category": "Attention Mechanism",
+      "date": "Aug 22, 2026",
+      "readTime": "13 min",
+      "excerpt": "How Attention Architecture Shapes What’s Observable and What’s Not at Inference Time and Why Inference Tooling Can’t Treat Them the Same The title for this article may seem a littl…",
+      "tags": [
+        "attention-mechanism",
+        "llm",
+        "llm-inference",
+        "kv-cache"
+      ],
+      "href": "https://medium.com/@faheemgurkani/the-kv-cache-is-the-interface-b15db665fb3a",
+      "source": "Medium",
+      "publishedAt": "2026-08-22T10:08:38.000Z"
+    },
+    {
+      "code": "LOG_002",
       "title": "LocateAnything on Real Traffic: A Zero-Shot Evaluation on D²-City Dashcam Video",
       "category": "Autonomous Vehicles",
       "date": "Jun 23, 2026",
@@ -19,7 +36,7 @@
       "publishedAt": "2026-06-22T20:29:01.000Z"
     },
     {
-      "code": "LOG_002",
+      "code": "LOG_003",
       "title": "The Epistemic Gap: Why Foundational Models Hallucinate and the Path to Calibrated Honesty",
       "category": "Foundational Model",
       "date": "Feb 01, 2026",
@@ -36,7 +53,7 @@
       "publishedAt": "2026-02-01T14:57:55.000Z"
     },
     {
-      "code": "LOG_003",
+      "code": "LOG_004",
       "title": "The Evolution of Vision Architectures: From CNNs to Vision Transformers and Swin Transformers",
       "category": "Swin Transformer",
       "date": "Dec 22, 2025",
@@ -53,7 +70,7 @@
       "publishedAt": "2025-12-22T15:16:04.000Z"
     },
     {
-      "code": "LOG_004",
+      "code": "LOG_005",
       "title": "RT-DETR: How DETRs Finally Beat YOLOs in Real-time Object Detection",
       "category": "Transformers",
       "date": "Nov 02, 2025",
@@ -69,7 +86,7 @@
       "publishedAt": "2025-11-02T18:52:42.000Z"
     },
     {
-      "code": "LOG_005",
+      "code": "LOG_006",
       "title": "Self-Supervision: Overcoming the Bottlenecks of Supervised Learning",
       "category": "Language Modeling",
       "date": "Aug 15, 2025",
@@ -86,7 +103,7 @@
       "publishedAt": "2025-08-15T14:27:03.000Z"
     },
     {
-      "code": "LOG_006",
+      "code": "LOG_007",
       "title": "Exploring Class Activation Maps (CAM): Unveiling the Decision-Making Process of CNNs",
       "category": "Essay",
       "date": "Jan 22, 2025",
@@ -98,7 +115,7 @@
       "publishedAt": "2025-01-21T19:38:59.000Z"
     },
     {
-      "code": "LOG_007",
+      "code": "LOG_008",
       "title": "The Dawn of Transfer Learning in NLP: Breaking Barriers with ULMFiT",
       "category": "Ulmfit",
       "date": "Jan 04, 2025",
@@ -115,7 +132,7 @@
       "publishedAt": "2025-01-04T09:11:09.000Z"
     },
     {
-      "code": "LOG_008",
+      "code": "LOG_009",
       "title": "Exploring Compute-Optimal Strategies for LLM Training: Key Insights from Foundational Papers",
       "category": "Generative Ai Tools",
       "date": "Nov 22, 2024",
@@ -132,7 +149,7 @@
       "publishedAt": "2024-11-22T07:19:56.000Z"
     },
     {
-      "code": "LOG_009",
+      "code": "LOG_010",
       "title": "Generative Configurations of Transformer-Based Language Models",
       "category": "Transformers",
       "date": "Nov 21, 2024",

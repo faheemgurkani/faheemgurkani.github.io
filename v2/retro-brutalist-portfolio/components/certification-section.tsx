@@ -1,4 +1,5 @@
-import { certificationData } from "@/lib/portfolio-data"
+import { certificationData, LINKEDIN_DETAIL_LINKS } from "@/lib/portfolio-data"
+import { ExternalSiblingLink } from "@/components/external-sibling-link"
 
 interface CertificationSectionProps {
   data?: typeof certificationData
@@ -7,7 +8,15 @@ interface CertificationSectionProps {
 export function CertificationSection({ data = certificationData }: CertificationSectionProps) {
   return (
     <div className="section-stack">
-      <h2 className="section-title">Certification</h2>
+      <header className="section-heading-block">
+        <h2 className="section-title">Certification</h2>
+        <ExternalSiblingLink
+          href={LINKEDIN_DETAIL_LINKS.certifications}
+          prefix="For more details"
+          label="Certifications"
+          hint="View full certification history on LinkedIn"
+        />
+      </header>
 
       <div className="timeline">
         {data.items.map((item, index) => (
@@ -19,16 +28,6 @@ export function CertificationSection({ data = certificationData }: Certification
           </div>
         ))}
       </div>
-
-      <a
-        href={data.linkedinUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-retro"
-        style={{ display: "inline-block", textDecoration: "none", width: "fit-content" }}
-      >
-        VIEW_ON_LINKEDIN →
-      </a>
     </div>
   )
 }

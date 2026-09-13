@@ -16,7 +16,7 @@ export const profileData = {
     substack: "https://therepresentationmanifold.substack.com",
     kaggle: "https://www.kaggle.com/faheemgurkani",
   },
-}
+};
 
 export const socialLinks = [
   { label: "X", href: profileData.social.x },
@@ -25,29 +25,46 @@ export const socialLinks = [
   { label: "MEDIUM", href: profileData.social.medium },
   { label: "SUBSTACK", href: profileData.social.substack },
   { label: "KAGGLE", href: profileData.social.kaggle },
-] as const
+] as const;
 
-export const GITHUB_USERNAME = "faheemgurkani"
+export const GITHUB_USERNAME = "faheemgurkani";
 
-/** Spotify GitHub Profile widget (now playing). */
-export const SPOTIFY_UID = "31s7sk5rygjmtvf7pv4v7tlpg3di"
-export const SPOTIFY_PROFILE_URL =
-  `https://spotify-github-profile.kittinanx.com/api/view?uid=${SPOTIFY_UID}&redirect=true`
-export const SPOTIFY_WIDGET_URL =
-  `https://spotify-github-profile.kittinanx.com/api/view?uid=${SPOTIFY_UID}&cover_image=true&theme=novatorem&show_offline=false&background_color=121212&interchange=true&profanity=false&hide_remaster=false&bar_color=53b14f&bar_color_cover=false`
+const LINKEDIN_PROFILE = profileData.social.linkedin.replace(/\/$/, "");
+
+export const LINKEDIN_DETAIL_LINKS = {
+  education: `${LINKEDIN_PROFILE}/details/education/`,
+  certifications: `${LINKEDIN_PROFILE}/details/certifications/`,
+  experience: `${LINKEDIN_PROFILE}/details/experience/`,
+  volunteering: `${LINKEDIN_PROFILE}/details/volunteering-experiences/`,
+} as const;
+
+/** Live presence widgets (Spotify + Steam). */
+export const SPOTIFY_UID = "31s7sk5rygjmtvf7pv4v7tlpg3di";
+export const SPOTIFY_PROFILE_URL = `https://spotify-github-profile.kittinanx.com/api/view?uid=${SPOTIFY_UID}&redirect=true`;
+export const SPOTIFY_WIDGET_URL = `https://spotify-github-profile.kittinanx.com/api/view?uid=${SPOTIFY_UID}&cover_image=true&theme=novatorem&show_offline=false&background_color=121212&interchange=false&profanity=false&hide_remaster=false&bar_color=53b14f&bar_color_cover=false`;
+
+export const STEAM_ID = "76561199663064545";
+export const STEAM_PROFILE_URL = `https://steamcommunity.com/profiles/${STEAM_ID}`;
+export const STEAM_WIDGET_URL = `https://github-readme-steam-card-eight.vercel.app/status/?steamid=${STEAM_ID}&show_recent_game_bg=true&animated_avatar=true`;
+
+const CV_FILENAME =
+  "Muhammad Faheem - CV - AI:ML:CV:SW:Research Engineer.pdf";
 
 export const CV_DOWNLOAD = {
   label: "AI/ML · CV · SWE · Research Engineer",
-  path: "/assets/Muhammad-Faheem-AI-ML-CV-SWE-Research-Engineer.pdf",
-  filename: "Muhammad Faheem - AI ML CV SWE Research Engineer.pdf",
-} as const
+  path: `/assets/${encodeURIComponent(CV_FILENAME)}`,
+  filename: CV_FILENAME,
+} as const;
 
 export const FORMSUBMIT_ENDPOINT =
-  "https://formsubmit.co/32703517175793864b061a2c1063759f"
+  "https://formsubmit.co/32703517175793864b061a2c1063759f";
 
 function skillBar(level: number, width = 16): string {
-  const filled = Math.max(0, Math.min(width, Math.round((level / 100) * width)))
-  return `${"█".repeat(filled)}${"░".repeat(width - filled)}`
+  const filled = Math.max(
+    0,
+    Math.min(width, Math.round((level / 100) * width)),
+  );
+  return `${"█".repeat(filled)}${"░".repeat(width - filled)}`;
 }
 
 export const aboutData = {
@@ -93,61 +110,68 @@ export const aboutData = {
         "Deploying scalable AI systems with FastAPI, Docker, microservices, AWS, and Next.js frontends.",
     },
   ],
-  marquee: [
-    "OPEN TO AI / ML ROLES",
-    "RESEARCH COLLABORATIONS",
-    "AGENTIC SYSTEMS",
-    "COMPUTER VISION",
-    "BACKEND ENGINEERING",
-  ],
-}
+};
 
 export const resumeData = {
   education: [
     {
       code: "EDU_01",
-      title: "NUCES — BS Artificial Intelligence",
-      period: "Aug 2022 — Present",
-      description:
-        "GPA: 3.21/4.00 · Dean's List (Spring 2023) · Coursework: ANN, Machine Learning, Digital Image Processing, NLP, Data Structures, Algorithms.",
+      institution: "National University of Sciences and Technology (NUST)",
+      degree: "Master of Science, Artificial Intelligence and Autonomous Systems",
+      period: "Sep 2026 — Present",
     },
     {
       code: "EDU_02",
-      title: "APSACS — F.Sc. Pre-Engineering",
-      period: "June 2022",
-      description: "Marks: 1019/1100 · Ranked 2nd highest in graduating class.",
+      institution: "National University of Computer and Emerging Sciences",
+      degree: "Bachelor of Science — BS, Artificial Intelligence",
+      period: "Aug 2022 — July 2026",
+      bullets: [
+        "GPA: 3.21/4.00",
+        "Dean's List (Spring 2023)",
+        "Coursework: Reinforcement Learning, Generative AI, Agentic AI, Computer Vision, ANN, Machine Learning, NLP, Data Structures, Algorithms, Digital Image Processing",
+      ],
+    },
+    {
+      code: "EDU_03",
+      institution: "APSACS",
+      degree: "F.Sc. Pre-Engineering",
+      period: "May 2020 — Jun 2022",
+      bullets: [
+        "Marks: 1019/1100",
+        "Ranked 2nd highest in graduating class.",
+      ],
     },
   ],
   experience: {
     jobs: [
       {
         code: "EXP_01",
-        title: "Research Engineer",
         company: "R7Simsens",
-        employmentType: "Internship",
-        period: "Mar 2026 — Jun 2026",
-        duration: "4 mos",
+        period: "Mar 2026 — Present",
+        duration: "7 mos",
         location: "Virginia, United States · Remote",
-        bullets: [
-          "Developed LLM-based pipeline components for autonomous vehicle simulation infrastructure, focusing on structured map representation and generation.",
-          "Contributed to multi-modal AI architectures spanning HD map and scenario generation, integrating state-of-the-art world foundation models.",
+        roles: [
+          {
+            title: "Software Engineer II",
+            employmentType: "Full-time",
+            period: "Jul 2026 — Present",
+            duration: "3 mos",
+          },
+          {
+            title: "Research Engineer",
+            employmentType: "Internship",
+            period: "Mar 2026 — Jun 2026",
+            duration: "4 mos",
+            bullets: [
+              "Developed LLM-based pipeline components for autonomous vehicle simulation infrastructure, focusing on structured map representation and generation.",
+              "Contributed to multi-modal AI architectures spanning HD map and scenario generation, integrating state-of-the-art world foundation models.",
+            ],
+            skills: ["Research and Development (R&D)"],
+          },
         ],
-        skills: ["Research and Development (R&D)"],
       },
       {
         code: "EXP_02",
-        title: "Research Intern",
-        company: "Harbin Engineering University",
-        employmentType: "Internship",
-        period: "Jun 2025 — Aug 2025",
-        duration: "3 mos",
-        location: "Islamabad, Pakistan · Remote",
-        bullets: [
-          "Completed technical and programming assignments on a research project in Artificial Intelligence — deep learning for speech processing.",
-        ],
-      },
-      {
-        code: "EXP_03",
         title: "AI Engineering Intern",
         company: "National Aerospace Science & Technology Park (NASTP)",
         employmentType: "Internship",
@@ -159,6 +183,18 @@ export const resumeData = {
           "Built an offline gRPC multi-person behavior analysis system combining object detection, MOT, pose estimation, and spatio-temporal action recognition for controlled evaluation and benchmarking.",
         ],
         skills: ["Machine Learning", "Deep Learning"],
+      },
+      {
+        code: "EXP_03",
+        title: "Research Intern",
+        company: "Harbin Engineering University",
+        employmentType: "Internship",
+        period: "Jun 2025 — Aug 2025",
+        duration: "3 mos",
+        location: "Islamabad, Pakistan · Remote",
+        bullets: [
+          "Completed technical and programming assignments on a research project in Artificial Intelligence — deep learning for speech processing.",
+        ],
       },
       {
         code: "EXP_04",
@@ -214,6 +250,17 @@ export const resumeData = {
             skills: ["Organization Skills"],
           },
         ],
+      },
+    ],
+    volunteerExperiences: [
+      {
+        code: "VOL_01",
+        title: "Officer | Team: R&D",
+        organization: "IEEE FAST-NUCES ISB",
+        employmentType: "Volunteering",
+        period: "Oct 2025 — May 2026",
+        duration: "8 mos",
+        location: "Islamabad, Pakistan · On-site",
       },
     ],
   },
@@ -280,7 +327,7 @@ export const resumeData = {
       ],
     },
   ],
-}
+};
 
 export const certificationData = {
   items: [
@@ -288,13 +335,15 @@ export const certificationData = {
       code: "CERT_01",
       title: "Disaster Risk Monitoring Using Satellite Imagery",
       period: "NVIDIA · 2025",
-      description: "Satellite imagery and remote-sensing ML for disaster risk monitoring.",
+      description:
+        "Satellite imagery and remote-sensing ML for disaster risk monitoring.",
     },
     {
       code: "CERT_02",
       title: "Building RAG Agents with LLMs",
       period: "NVIDIA · 2025",
-      description: "Retrieval-augmented generation agents with large language models.",
+      description:
+        "Retrieval-augmented generation agents with large language models.",
     },
     {
       code: "CERT_03",
@@ -318,7 +367,8 @@ export const certificationData = {
       code: "CERT_06",
       title: "DevOps on AWS",
       period: "Amazon Web Services · 2024",
-      description: "CI/CD, infrastructure automation, and DevOps practices on AWS.",
+      description:
+        "CI/CD, infrastructure automation, and DevOps practices on AWS.",
     },
     {
       code: "CERT_07",
@@ -327,9 +377,8 @@ export const certificationData = {
       description: "Fundamentals of neural networks and deep learning.",
     },
   ],
-  linkedinUrl:
-    "https://www.linkedin.com/in/muhammad-faheem-367a1b279/details/certifications/",
-}
+  linkedinUrl: LINKEDIN_DETAIL_LINKS.certifications,
+};
 
 /** Curated fallback projects when GitHub API is unavailable. */
 export const curatedProjects = [
@@ -341,7 +390,8 @@ export const curatedProjects = [
     tags: "#PYTORCH #MS-TCN #CV",
     description:
       "Multi-stage temporal convolutional network in PyTorch to segment and label actions in video sequences.",
-    repoUrl: "https://github.com/faheemgurkani/action-segmentation-using-ms-tcn",
+    repoUrl:
+      "https://github.com/faheemgurkani/action-segmentation-using-ms-tcn",
   },
   {
     code: "PROJ_02",
@@ -351,7 +401,8 @@ export const curatedProjects = [
     tags: "#RT-DETR #FASTAPI #NEXTJS",
     description:
       "Real-time ADAS with fine-tuned RT-DETR, dual data pipelines, and FastAPI–Next.js dashcam processing.",
-    repoUrl: "https://github.com/faheemgurkani/driver-assistance-system-using-RT-DETR",
+    repoUrl:
+      "https://github.com/faheemgurkani/driver-assistance-system-using-RT-DETR",
   },
   {
     code: "PROJ_03",
@@ -414,7 +465,8 @@ export const curatedProjects = [
     tags: "#GRPC #VITPOSE #TIMESFORMER",
     description:
       "Offline gRPC pipeline for multi-person detection, tracking, pose, and action classification.",
-    repoUrl: "https://github.com/faheemgurkani/multi-person-behavior-recognition-system",
+    repoUrl:
+      "https://github.com/faheemgurkani/multi-person-behavior-recognition-system",
   },
   {
     code: "PROJ_09",
@@ -424,20 +476,35 @@ export const curatedProjects = [
     tags: "#RAG #SECURITY #MULTI-TENANT",
     description:
       "Secure multi-tenant RAG framework with data isolation, PII masking, and injection protection.",
-    repoUrl: "https://github.com/faheemgurkani/agentic-rag-multi-project-research-lab",
+    repoUrl:
+      "https://github.com/faheemgurkani/agentic-rag-multi-project-research-lab",
   },
-]
+];
 
 export const portfolioData = {
   categories: ["all", "computer vision", "ai/ml", "backend", "systems"],
   projects: curatedProjects,
-}
+};
+
+export const BLOG_PLATFORM_LINKS = [
+  {
+    href: profileData.social.substack,
+    label: "(Substack) The Representation Manifold",
+    hint: "Read essays on Substack",
+  },
+  {
+    href: profileData.social.medium,
+    label: "Medium",
+    hint: "Browse articles on Medium",
+  },
+] as const;
 
 export const blogData = {
   posts: [
     {
       code: "LOG_001",
-      title: "LocateAnything on Real Traffic: A Zero-Shot Evaluation on D²-City Dashcam Video",
+      title:
+        "LocateAnything on Real Traffic: A Zero-Shot Evaluation on D²-City Dashcam Video",
       category: "Computer Vision",
       date: "Jun 23, 2026",
       readTime: "19 min",
@@ -481,7 +548,8 @@ export const blogData = {
     },
     {
       code: "LOG_005",
-      title: "Self-Supervision: Overcoming the Bottlenecks of Supervised Learning",
+      title:
+        "Self-Supervision: Overcoming the Bottlenecks of Supervised Learning",
       category: "ML",
       date: "Aug 15, 2025",
       readTime: "4 min",
@@ -502,7 +570,7 @@ export const blogData = {
       href: "https://medium.com/@faheemgurkani/exploring-class-activation-maps-cam-unveiling-the-decision-making-process-of-cnns-fb9de759880e",
     },
   ],
-}
+};
 
 export const publicationsData = {
   accepted: [
@@ -552,7 +620,7 @@ export const publicationsData = {
         "Unified interception-and-transformation engine benchmarking TurboQuant, QJL, and RocketKV on Qwen3-1.7B; dual offline/online metrics across 27 GPU sweep jobs on WikiText-2.",
     },
   ],
-} as const
+} as const;
 
 export const contactData = {
   email: "faheemgurkani@gmail.com",
@@ -560,4 +628,4 @@ export const contactData = {
   location: "Islamabad, Pakistan",
   intro:
     "I am currently open to research collaborations and engineering roles in AI, Machine Learning, and Backend development. Feel free to reach out directly or send a message using the form.",
-}
+};
