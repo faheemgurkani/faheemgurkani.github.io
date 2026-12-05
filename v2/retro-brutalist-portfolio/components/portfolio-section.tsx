@@ -6,6 +6,7 @@ import { PortfolioSiblingLink } from "@/components/portfolio-sibling-link";
 import type { ActiveSection } from "@/components/section-nav-bar";
 import { curatedProjects } from "@/lib/portfolio-data";
 import { fetchGitHubProjects, type PortfolioProject } from "@/lib/github";
+import { safeHttpUrl } from "@/lib/url";
 
 type SortKey = "updated-desc" | "updated-asc" | "stars";
 type VisibilityFilter = "public" | "private";
@@ -22,6 +23,7 @@ const VISIBILITY_OPTIONS: { key: VisibilityFilter; label: string }[] = [
 ];
 
 const INITIAL_VISIBLE = 6;
+const LIVE_REFRESH_MS = 10 * 60 * 1000;
 
 function normalise(s: string): string {
   return s
@@ -172,8 +174,8 @@ function FilterDropdown<T extends string>({
 function ProjectCard({ project }: { project: PortfolioProject }) {
   const [stackOpen, setStackOpen] = useState(false);
   const stackItems = stackLanguagesOf(project);
-  const githubHref = project.repoUrl;
-  const demoHref = project.homepage || undefined;
+  const githubHref = safeHttpUrl(project.repoUrl);
+  const demoHref = safeHttpUrl(project.homepage);
   const hasStats =
     project.stars != null ||
     (project.forks != null && project.forks > 0) ||
@@ -338,9 +340,17 @@ export function PortfolioSection({
       }
     }
 
+    let lastLoad = Date.now();
     loadLive();
-    const id = window.setInterval(loadLive, 5 * 60 * 1000);
-    const onFocus = () => loadLive();
+    const id = window.setInterval(() => {
+      lastLoad = Date.now();
+      loadLive();
+    }, LIVE_REFRESH_MS);
+    const onFocus = () => {
+      if (Date.now() - lastLoad < LIVE_REFRESH_MS) return;
+      lastLoad = Date.now();
+      loadLive();
+    };
     window.addEventListener("focus", onFocus);
 
     return () => {

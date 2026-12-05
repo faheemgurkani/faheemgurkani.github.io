@@ -13,7 +13,7 @@ interface AboutSectionProps {
   data?: typeof aboutData;
 }
 
-const REFRESH_MS = 5 * 60 * 1000;
+const REFRESH_MS = 10 * 60 * 1000;
 
 function buildStats(live?: Partial<GitHubStats> | null): StatItem[] {
   if (!live || typeof live.projectCount !== "number") return aboutData.stats;
@@ -94,35 +94,60 @@ export function AboutSection({ data = aboutData }: AboutSectionProps) {
 
   useEffect(() => {
     let cancelled = false;
+    let baked: GitHubStats | null = null;
+    let lastLoad = 0;
 
-    async function loadLive() {
+    function apply(next: Partial<GitHubStats>) {
+      if (cancelled) return;
+      setStats(buildStats(next));
+      setProfileKpis(buildProfileKpis(next));
+    }
+
+    async function loadBaked() {
       try {
-        const payload = await fetchGitHubStats({ enrichLanguages: false });
-        if (cancelled) return;
-        setStats(buildStats(payload));
-        setProfileKpis(buildProfileKpis(payload));
-      } catch {
-        if (cancelled) return;
-        try {
-          const res = await fetch(`/data/github-stats.json?t=${Date.now()}`, {
-            cache: "no-store",
-          });
-          if (res.ok) {
-            const baked = (await res.json()) as GitHubStats;
-            setStats(buildStats(baked));
-            setProfileKpis(buildProfileKpis(baked));
-            return;
-          }
-        } catch {
-          /* ignore */
+        const res = await fetch(`/data/github-stats.json?t=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (res.ok) {
+          baked = (await res.json()) as GitHubStats;
+          apply(baked);
         }
-        setStats(data.stats);
+      } catch {
+        /* keep hard-coded fallback */
       }
     }
 
-    loadLive();
+    async function loadLive() {
+      lastLoad = Date.now();
+      try {
+        const live = await fetchGitHubStats({ enrichLanguages: false });
+        // Live (unauthenticated) data only sees public repos and estimates LOC from
+        // repo size, so the build-time bake stays the source for projects and LOC.
+        apply(
+          baked
+            ? {
+                ...baked,
+                yearsActive: live.yearsActive,
+                publicRepos: live.publicRepos,
+                totalStars: Math.max(live.totalStars, baked.totalStars),
+                followers: live.followers,
+                following: live.following,
+                projectCount: Math.max(live.projectCount, baked.projectCount),
+                contributionsLastYear:
+                  live.contributionsLastYear ?? baked.contributionsLastYear,
+              }
+            : live,
+        );
+      } catch {
+        /* rate-limited or offline: keep baked values */
+      }
+    }
+
+    void loadBaked().then(loadLive);
     const id = window.setInterval(loadLive, REFRESH_MS);
-    const onFocus = () => loadLive();
+    const onFocus = () => {
+      if (Date.now() - lastLoad > REFRESH_MS) void loadLive();
+    };
     window.addEventListener("focus", onFocus);
 
     return () => {

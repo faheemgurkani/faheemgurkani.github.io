@@ -232,7 +232,33 @@ function linesFromRepoSizeKb(sizeKb?: number): number {
   return estimateLines(sizeKb * 1024);
 }
 
+/**
+ * Short-lived in-memory cache so the About and Projects sections share one
+ * request per endpoint. Unauthenticated browsers only get 60 GitHub API calls an hour.
+ */
+const RESPONSE_TTL_MS = 3 * 60 * 1000;
+const responseCache = new Map<string, { at: number; res: Promise<Response> }>();
+
 async function githubFetch(
+  url: string,
+  extraAccept?: string,
+): Promise<Response> {
+  const key = `${extraAccept ?? ""} ${url}`;
+  const hit = responseCache.get(key);
+  if (hit && Date.now() - hit.at < RESPONSE_TTL_MS) {
+    return (await hit.res).clone();
+  }
+  const res = uncachedGithubFetch(url, extraAccept);
+  responseCache.set(key, { at: Date.now(), res });
+  const settled = await res.catch((err) => {
+    responseCache.delete(key);
+    throw err;
+  });
+  if (!settled.ok) responseCache.delete(key);
+  return settled.clone();
+}
+
+async function uncachedGithubFetch(
   url: string,
   extraAccept?: string,
 ): Promise<Response> {
