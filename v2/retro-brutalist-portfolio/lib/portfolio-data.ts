@@ -59,6 +59,26 @@ export const CV_DOWNLOAD = {
 export const FORMSUBMIT_ENDPOINT =
   "https://formsubmit.co/32703517175793864b061a2c1063759f";
 
+/**
+ * LinkedIn-style duration ("10 mos", "1 yr 2 mos") from a "YYYY-MM" start month
+ * to an end month (inclusive) or to the current month for ongoing roles.
+ * Evaluated at build time, so the 6-hourly scheduled deploy keeps it current.
+ */
+export function durationSince(start: string, end?: string): string {
+  const [sy, sm] = start.split("-").map(Number);
+  const now = new Date();
+  const [ey, em] = end
+    ? end.split("-").map(Number)
+    : [now.getFullYear(), now.getMonth() + 1];
+  const total = Math.max(1, (ey - sy) * 12 + (em - sm) + 1);
+  const yrs = Math.floor(total / 12);
+  const mos = total % 12;
+  const parts: string[] = [];
+  if (yrs) parts.push(`${yrs} yr${yrs > 1 ? "s" : ""}`);
+  if (mos) parts.push(`${mos} mo${mos > 1 ? "s" : ""}`);
+  return parts.join(" ");
+}
+
 function skillBar(level: number, width = 16): string {
   const filled = Math.max(
     0,
@@ -69,20 +89,20 @@ function skillBar(level: number, width = 16): string {
 
 export const aboutData = {
   initMessage: "[ INITIALIZING PROTOCOL",
-  headline: "Researcher & AI Engineer",
-  headlineRoles: ["AI", "ML", "Backend", "Systems"] as const,
+  headline: "AI Research Engineer",
+  headlineRoles: ["AI", "ML", "CV", "LLM"] as const,
   headlineParts: {
-    before: "Researcher & ",
+    before: "",
     highlight: "AI",
-    after: " Engineer",
+    after: " Research Engineer",
   },
   description:
-    "I am a dedicated AI and Machine Learning Engineer with a strong foundation in Computer Science and Artificial Intelligence. Currently pursuing my Bachelor's at the National University of Computer and Emerging Sciences (Islamabad Campus), I specialize in LLMs, Computer Vision, Agentic Workflows (RAG, MCP), and production-grade backend systems.",
+    "I am an AI Research Engineer at R7Simsens, building LLM-based pipelines and multi-modal models for autonomous-vehicle simulation, and an MS student in Artificial Intelligence and Autonomous Systems at NUST (SEECS), Islamabad. I hold a BS in Artificial Intelligence from FAST-NUCES Islamabad and am an IEEE-published author. My work spans LLMs, computer vision, agentic workflows (RAG, MCP) and production-grade backend systems.",
   stats: [
     { value: "03+", label: "Years XP", target: 3, suffix: "+", pad: 2 },
-    { value: "047", label: "Projects", target: 47, pad: 3 },
-    { value: "062", label: "Stars", target: 62, pad: 3 },
-    { value: "256k", label: "Lines of Code", target: 256, suffix: "k" },
+    { value: "069", label: "Projects", target: 69, pad: 3 },
+    { value: "084", label: "Stars", target: 84, pad: 3 },
+    { value: "545k", label: "Lines of Code", target: 545, suffix: "k" },
   ],
   services: [
     {
@@ -116,15 +136,15 @@ export const resumeData = {
   education: [
     {
       code: "EDU_01",
-      institution: "National University of Sciences and Technology (NUST)",
+      institution: "National University of Sciences and Technology (NUST) — SEECS",
       degree: "Master of Science, Artificial Intelligence and Autonomous Systems",
       period: "Sep 2026 — Present",
     },
     {
       code: "EDU_02",
       institution: "National University of Computer and Emerging Sciences",
-      degree: "Bachelor of Science — BS, Artificial Intelligence",
-      period: "Aug 2022 — July 2026",
+      degree: "Bachelor of Science — BS, Artificial Intelligence (Graduated)",
+      period: "Aug 2022 — Jul 2026",
       bullets: [
         "GPA: 3.21/4.00",
         "Dean's List (Spring 2023)",
@@ -148,14 +168,14 @@ export const resumeData = {
         code: "EXP_01",
         company: "R7Simsens",
         period: "Mar 2026 — Present",
-        duration: "7 mos",
+        duration: durationSince("2026-03"),
         location: "Virginia, United States · Remote",
         roles: [
           {
-            title: "Software Engineer II",
+            title: "AI Research Engineer",
             employmentType: "Full-time",
             period: "Jul 2026 — Present",
-            duration: "3 mos",
+            duration: durationSince("2026-07"),
           },
           {
             title: "Research Engineer",
@@ -333,47 +353,54 @@ export const certificationData = {
   items: [
     {
       code: "CERT_01",
+      title: "AGI Strategy",
+      period: "BlueDot Impact · 2026",
+      description:
+        "Strategy, governance and policy for advanced AI systems.",
+    },
+    {
+      code: "CERT_02",
       title: "Disaster Risk Monitoring Using Satellite Imagery",
       period: "NVIDIA · 2025",
       description:
         "Satellite imagery and remote-sensing ML for disaster risk monitoring.",
     },
     {
-      code: "CERT_02",
+      code: "CERT_03",
       title: "Building RAG Agents with LLMs",
       period: "NVIDIA · 2025",
       description:
         "Retrieval-augmented generation agents with large language models.",
     },
     {
-      code: "CERT_03",
+      code: "CERT_04",
       title: "Generative AI with Large Language Models",
       period: "DeepLearning.AI · 2024",
       description: "Foundations and applications of generative AI and LLMs.",
     },
     {
-      code: "CERT_04",
+      code: "CERT_05",
       title: "Convolutional Neural Networks",
       period: "DeepLearning.AI · 2024",
       description: "CNN architectures for vision tasks and transfer learning.",
     },
     {
-      code: "CERT_05",
+      code: "CERT_06",
       title: "AWS Cloud Technical Essentials",
-      period: "Amazon Web Services · 2024",
+      period: "Amazon Web Services · 2025",
       description: "Core AWS services, IAM, compute, storage, and networking.",
     },
     {
-      code: "CERT_06",
-      title: "DevOps on AWS",
-      period: "Amazon Web Services · 2024",
+      code: "CERT_07",
+      title: "DevOps on AWS: Code, Build, and Test",
+      period: "Amazon Web Services · 2025",
       description:
         "CI/CD, infrastructure automation, and DevOps practices on AWS.",
     },
     {
-      code: "CERT_07",
+      code: "CERT_08",
       title: "Neural Networks and Deep Learning",
-      period: "DeepLearning.AI · 2023",
+      period: "DeepLearning.AI · 2024",
       description: "Fundamentals of neural networks and deep learning.",
     },
   ],
@@ -573,14 +600,15 @@ export const blogData = {
 };
 
 export const publicationsData = {
-  accepted: [
+  published: [
     {
       code: "PUB_001",
       authors: "M. Faheem et al.",
       title:
         "Deep Learning-Based Fault Detection Framework for Predictive Maintenance in HVAC Systems",
       venue:
-        "13th IEEE Conference on Technologies for Sustainability (SusTech 2026)",
+        "13th IEEE Conference on Technologies for Sustainability (SusTech 2026), IEEE Xplore, Apr 2026",
+      href: "https://ieeexplore.ieee.org/document/11536619",
     },
   ],
   inPreparation: [
@@ -627,5 +655,5 @@ export const contactData = {
   phone: "+92 331-9090179",
   location: "Islamabad, Pakistan",
   intro:
-    "I am currently open to research collaborations and engineering roles in AI, Machine Learning, and Backend development. Feel free to reach out directly or send a message using the form.",
+    "I am open to research collaborations in AI, machine learning and autonomous systems, and to conversations about interesting engineering problems. Reach out directly or send a message using the form.",
 };

@@ -21,10 +21,10 @@ function FlatExperienceItem({ item }: { item: FlatExperienceEntry }) {
     <article className="timeline-item timeline-org">
       <span className="project-tag">{item.code}</span>
       <h4 className="timeline-title">{item.title}</h4>
-      <p className="timeline-meta">
+      <p className="timeline-meta" suppressHydrationWarning>
         {item.organization} · {item.employmentType}
       </p>
-      <p className="timeline-period">
+      <p className="timeline-period" suppressHydrationWarning>
         {item.period}
         {item.duration ? ` · ${item.duration}` : ""}
       </p>
@@ -57,8 +57,8 @@ export function ExperienceSection({ data = resumeData }: ExperienceSectionProps)
               {"roles" in item && item.roles ? (
                 <>
                   <h4 className="timeline-title">{item.company}</h4>
-                  <p className="timeline-meta">{item.duration}</p>
-                  <p className="timeline-period">{item.period}</p>
+                  <p className="timeline-meta" suppressHydrationWarning>{item.duration}</p>
+                  <p className="timeline-period" suppressHydrationWarning>{item.period}</p>
                   <p className="timeline-location">{item.location}</p>
                   <div className="timeline-nested">
                     {item.roles.map((role, index) => (
@@ -74,7 +74,7 @@ export function ExperienceSection({ data = resumeData }: ExperienceSectionProps)
                               {role.employmentType}
                             </p>
                           ) : null}
-                          <p className="timeline-nested-period">
+                          <p className="timeline-nested-period" suppressHydrationWarning>
                             {role.period}
                             {role.duration ? ` · ${role.duration}` : ""}
                           </p>
@@ -97,10 +97,10 @@ export function ExperienceSection({ data = resumeData }: ExperienceSectionProps)
               ) : (
                 <>
                   <h4 className="timeline-title">{item.title}</h4>
-                  <p className="timeline-meta">
+                  <p className="timeline-meta" suppressHydrationWarning>
                     {item.company} · {item.employmentType}
                   </p>
-                  <p className="timeline-period">
+                  <p className="timeline-period" suppressHydrationWarning>
                     {item.period}
                     {item.duration ? ` · ${item.duration}` : ""}
                   </p>
@@ -131,10 +131,10 @@ export function ExperienceSection({ data = resumeData }: ExperienceSectionProps)
             <article key={org.code} className="timeline-item timeline-org">
               <span className="project-tag">{org.code}</span>
               <h4 className="timeline-title">{org.organization}</h4>
-              <p className="timeline-meta">
+              <p className="timeline-meta" suppressHydrationWarning>
                 {org.employmentType} · {org.duration}
               </p>
-              <p className="timeline-period">{org.period}</p>
+              <p className="timeline-period" suppressHydrationWarning>{org.period}</p>
               <p className="timeline-location">{org.location}</p>
 
               <div className="timeline-nested">
@@ -146,7 +146,7 @@ export function ExperienceSection({ data = resumeData }: ExperienceSectionProps)
                     <span className="timeline-nested-dot" aria-hidden />
                     <div className="timeline-nested-content">
                       <h5 className="timeline-nested-title">{role.title}</h5>
-                      <p className="timeline-nested-period">
+                      <p className="timeline-nested-period" suppressHydrationWarning>
                         {role.period}
                         {role.duration ? ` · ${role.duration}` : ""}
                       </p>
