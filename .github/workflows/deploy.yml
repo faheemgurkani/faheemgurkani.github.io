@@ -1,17 +1,13 @@
 name: Deploy Portfolio
 
 on:
-  push:
-    branches: ["main"]
+  # Pushes to main do NOT deploy. Deploy explicitly with: gh workflow run "Deploy Portfolio"
   workflow_dispatch:
   # Keep baked fallback JSON fresh; the live site still fetches GitHub on every visit.
   schedule:
     - cron: "0 */6 * * *"
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: "pages"
@@ -20,15 +16,25 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     defaults:
       run:
         working-directory: v2/retro-brutalist-portfolio
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 10.22.0
 
       - uses: actions/setup-node@v4
         with:
@@ -49,4 +55,5 @@ jobs:
         with:
           path: v2/retro-brutalist-portfolio/out
 
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v4
