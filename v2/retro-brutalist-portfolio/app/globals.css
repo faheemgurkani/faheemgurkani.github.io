@@ -1720,6 +1720,27 @@ a.sidebar-info-value:hover {
   gap: 6px;
 }
 
+/* Compact variant of the bracketed link so it sits below the heading, not over it. */
+.signal-frame-meta .portfolio-sibling-link {
+  padding-bottom: 5px;
+}
+.signal-frame-meta .portfolio-sibling-link-bracket {
+  font-size: 0.66rem;
+}
+.signal-frame-meta .portfolio-sibling-link-prefix {
+  font-size: 0.58rem;
+}
+.signal-frame-meta .portfolio-sibling-link-sep {
+  font-size: 0.6rem;
+}
+.signal-frame-meta .portfolio-sibling-link-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+.signal-frame-meta .portfolio-sibling-link-arrow {
+  font-size: 0.86rem;
+}
+
 .signal-frame-title {
   margin: 0;
   font-size: 0.95rem;
