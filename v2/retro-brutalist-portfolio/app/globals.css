@@ -1730,17 +1730,6 @@ a.sidebar-info-value:hover {
 }
 
 .signal-frame-note,
-.signal-frame-link {
-  margin: 0;
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-}
-
-.signal-frame-link:hover {
-  color: var(--accent-retro);
-}
-
 .heatmap-frame.window-frame {
   padding: 4px;
 }

@@ -8,6 +8,7 @@ import {
 } from "@/lib/github"
 import { GITHUB_USERNAME } from "@/lib/portfolio-data"
 import { WindowControls } from "@/components/window-controls"
+import { ExternalSiblingLink } from "@/components/external-sibling-link"
 
 const ActivityCalendar = dynamic(
   () =>
@@ -96,14 +97,12 @@ export function GitHubHeatmap() {
               ? "Syncing contribution graph…"
               : `${total} contributions in the last year`}
           </p>
-          <a
+          <ExternalSiblingLink
             href={`https://github.com/${GITHUB_USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="signal-frame-link"
-          >
-            github.com/{GITHUB_USERNAME} ↗
-          </a>
+            prefix="github.com"
+            label={GITHUB_USERNAME}
+            hint="Open GitHub profile"
+          />
         </div>
 
         <div className="heatmap-wrap" ref={wrapRef}>
