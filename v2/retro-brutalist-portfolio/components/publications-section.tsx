@@ -10,13 +10,20 @@ interface PublicationsSectionProps {
 }
 
 type PublicationItem =
-  | (typeof publicationsData.accepted)[number]
+  | (typeof publicationsData.published)[number]
   | (typeof publicationsData.inPreparation)[number]
 
 function PublicationCitation({ item }: { item: PublicationItem }) {
   return (
     <p className="timeline-description publication-citation">
-      {item.authors}, <em>{item.title}</em>
+      {item.authors},{" "}
+      {"href" in item && item.href ? (
+        <a href={item.href} target="_blank" rel="noopener noreferrer">
+          <em>{item.title}</em>
+        </a>
+      ) : (
+        <em>{item.title}</em>
+      )}
       {"venue" in item && item.venue ? `, ${item.venue}` : ""}
       {"details" in item && item.details ? `. ${item.details}` : "."}
     </p>
@@ -40,9 +47,9 @@ export function PublicationsSection({
       </header>
 
       <div className="experience-group">
-        <h3 className="subsection-title">Accepted</h3>
+        <h3 className="subsection-title">Published</h3>
         <div className="timeline">
-          {data.accepted.map((item) => (
+          {data.published.map((item) => (
             <article key={item.code} className="timeline-item">
               <span className="project-tag">{item.code}</span>
               <PublicationCitation item={item} />

@@ -1330,6 +1330,17 @@ a.sidebar-info-value:hover {
   color: var(--text-primary);
 }
 
+.publication-citation a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.publication-citation a:hover,
+.publication-citation a:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;

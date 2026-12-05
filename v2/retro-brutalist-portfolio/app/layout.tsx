@@ -13,9 +13,19 @@ const jetbrainsMono = JetBrains_Mono({
 const geistPixelGrid = GeistPixelGrid
 
 export const metadata: Metadata = {
-  title: "Faheem.dev — AI Engineer | ML Engineer | Backend Engineer",
+  title: "Faheem.dev — AI Research Engineer",
   description:
-    "Muhammad Faheem — AI & Machine Learning Engineer building LLMs, computer vision systems, agentic workflows, and production backends.",
+    "Muhammad Faheem — AI Research Engineer at R7Simsens and MS AI & Autonomous Systems student at NUST. LLMs, computer vision, autonomous-vehicle simulation and agentic systems.",
+  metadataBase: new URL("https://faheemgurkani.github.io"),
+  openGraph: {
+    title: "Faheem.dev — AI Research Engineer",
+    description:
+      "AI Research Engineer at R7Simsens · MS AI & Autonomous Systems at NUST · IEEE-published author.",
+    url: "/",
+    siteName: "Faheem.dev",
+    images: ["/profile-picture.png"],
+    type: "website",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

@@ -8,6 +8,7 @@ const FADE_MS = 360
 
 export function AboutHeadline() {
   const roles = aboutData.headlineRoles
+  const { before, after } = aboutData.headlineParts
   const [index, setIndex] = useState(0)
   const [visible, setVisible] = useState(true)
 
@@ -32,14 +33,14 @@ export function AboutHeadline() {
 
   return (
     <h3 className="about-headline">
-      <span className="about-headline-prefix">Researcher &</span>
+      {before && <span className="about-headline-prefix">{before.trim()}</span>}
       <span className="about-headline-tail">
         <span className="about-headline-role-wrap">
           <span className={`about-headline-role ${visible ? "is-visible" : "is-hidden"}`}>
             {role}
           </span>
         </span>
-        <span className="about-headline-suffix"> Engineer</span>
+        <span className="about-headline-suffix">{after}</span>
       </span>
     </h3>
   )
