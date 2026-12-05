@@ -1,52 +1,52 @@
 [
   {
     "name": "Jupyter Notebook",
-    "bytes": 19901797,
-    "percent": 54.9
+    "bytes": 27234778,
+    "percent": 50
   },
   {
     "name": "Python",
-    "bytes": 10492672,
-    "percent": 29
+    "bytes": 21038848,
+    "percent": 38.6
   },
   {
     "name": "TypeScript",
     "bytes": 2231837,
-    "percent": 6.2
+    "percent": 4.1
   },
   {
     "name": "Rust",
     "bytes": 1315656,
-    "percent": 3.6
+    "percent": 2.4
   },
   {
     "name": "Shell",
-    "bytes": 1133550,
-    "percent": 3.1
+    "bytes": 1146788,
+    "percent": 2.1
   },
   {
     "name": "JavaScript",
     "bytes": 342481,
-    "percent": 0.9
+    "percent": 0.6
+  },
+  {
+    "name": "TeX",
+    "bytes": 341946,
+    "percent": 0.6
   },
   {
     "name": "C++",
     "bytes": 237829,
-    "percent": 0.7
+    "percent": 0.4
   },
   {
     "name": "CSS",
     "bytes": 172608,
-    "percent": 0.5
+    "percent": 0.3
   },
   {
     "name": "PowerShell",
-    "bytes": 147071,
-    "percent": 0.4
-  },
-  {
-    "name": "Assembly",
-    "bytes": 132702,
-    "percent": 0.4
+    "bytes": 156104,
+    "percent": 0.3
   }
 ]
