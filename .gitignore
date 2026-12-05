@@ -4,11 +4,11 @@ out/
 build/
 
 # Auto-generated at build time
-public/data/resume-texts.json
-public/data/resume-projects.json
-public/assets/Muhammad-Faheem-AI-ML-Engineer.pdf
-public/assets/Muhammad-Faheem-Backend-Engineer.pdf
-public/assets/Muhammad-Faheem-CV-Engineer.pdf
+legacy/v1/public/data/resume-texts.json
+legacy/v1/public/data/resume-projects.json
+legacy/v1/public/assets/Muhammad-Faheem-AI-ML-Engineer.pdf
+legacy/v1/public/assets/Muhammad-Faheem-Backend-Engineer.pdf
+legacy/v1/public/assets/Muhammad-Faheem-CV-Engineer.pdf
 
 # Logs
 logs
@@ -35,3 +35,6 @@ node_modules/
 *.njsproj
 *.sln
 *.sw?
+
+# pnpm store
+.pnpm-store/
