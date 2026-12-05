@@ -217,6 +217,12 @@
     flex-shrink: 0;
     position: sticky;
     top: 32px;
+    /* Stay within the viewport so an expanded CONNECT menu is reachable. */
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
   }
 }
 
