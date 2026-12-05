@@ -94,6 +94,17 @@ async function fetchAllOwnedRepos() {
   return repos;
 }
 
+/** Only allow absolute http(s) URLs into the published JSON. */
+function safeHttpUrl(raw) {
+  if (!raw || typeof raw !== "string") return undefined;
+  try {
+    const u = new URL(raw.trim());
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function formatTitle(name) {
   return name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
@@ -172,6 +183,16 @@ function tagsFrom(repo, languages) {
   return parts.map((p) => `#${p}`).join(" ");
 }
 
+/** Languages whose bytes are mostly non-code (notebook outputs, images). Excluded from LOC. */
+const NON_CODE_LANGUAGES = new Set(["Jupyter Notebook"]);
+
+function codeBytes(map) {
+  return Object.entries(map || {}).reduce(
+    (sum, [lang, n]) => (NON_CODE_LANGUAGES.has(lang) ? sum : sum + n),
+    0,
+  );
+}
+
 function estimateLines(bytes) {
   return Math.max(0, Math.round(bytes / 50));
 }
@@ -244,9 +265,11 @@ async function main() {
     ),
     Promise.all(
       filtered.map((r) =>
-        fetchReadmeTitle(r.name, r.owner?.login || GITHUB_USERNAME).catch(
-          () => null,
-        ),
+        r.private
+          ? null
+          : fetchReadmeTitle(r.name, r.owner?.login || GITHUB_USERNAME).catch(
+              () => null,
+            ),
       ),
     ),
   ]);
@@ -255,7 +278,11 @@ async function main() {
     (sum, map) => sum + Object.values(map).reduce((a, b) => a + b, 0),
     0,
   );
-  const linesOfCode = estimateLines(totalLanguageBytes);
+  const totalCodeBytes = languagesPerRepo.reduce(
+    (sum, map) => sum + codeBytes(map),
+    0,
+  );
+  const linesOfCode = estimateLines(totalCodeBytes);
   const linesOfCodeK = Math.max(1, Math.round(linesOfCode / 1000));
   const totalStars = repos.reduce(
     (sum, r) => sum + (r.stargazers_count || 0),
@@ -282,11 +309,8 @@ async function main() {
     fetchedAt: new Date().toISOString(),
   };
 
+  let privateIndex = 0;
   const projects = filtered.map((repo, i) => {
-    const bytes = Object.values(languagesPerRepo[i] || {}).reduce(
-      (a, b) => a + b,
-      0,
-    );
     const technologies = [];
     if (repo.language) technologies.push(repo.language);
     for (const t of repo.topics || []) {
@@ -303,23 +327,32 @@ async function main() {
         });
     }
     const isPrivate = Boolean(repo.private);
+    if (isPrivate) privateIndex += 1;
+    // Private repos are published anonymised: no name, description, topics or links.
+    const langOnly = technologies.filter((t) => t in langMap || t === repo.language);
     return {
       code: `REPO_${String(i + 1).padStart(2, "0")}`,
-      title: (readmeTitles[i] || "").trim() || formatTitle(repo.name),
-      category: categorize(repo),
+      title: isPrivate
+        ? `Private Project ${String(privateIndex).padStart(2, "0")}`
+        : (readmeTitles[i] || "").trim() || formatTitle(repo.name),
+      category: isPrivate ? "Private" : categorize(repo),
       image: isPrivate
         ? "/placeholder.svg"
         : `https://opengraph.githubassets.com/1/${GITHUB_USERNAME}/${repo.name}`,
-      tags: tagsFrom(repo, languagesPerRepo[i]),
-      description: repo.description || "No description provided.",
-      repoUrl: isPrivate ? undefined : repo.html_url,
-      homepage: isPrivate ? undefined : repo.homepage || undefined,
+      tags: isPrivate
+        ? langOnly.slice(0, 3).join(" · ") || "Private"
+        : tagsFrom(repo, languagesPerRepo[i]),
+      description: isPrivate
+        ? "Private repository — work in progress or under NDA. Details available on request."
+        : repo.description || "No description provided.",
+      repoUrl: isPrivate ? undefined : safeHttpUrl(repo.html_url),
+      homepage: isPrivate ? undefined : safeHttpUrl(repo.homepage),
       stars: repo.stargazers_count,
       forks: repo.forks_count > 0 ? repo.forks_count : undefined,
       lastUpdated: formatLastUpdated(repo.pushed_at || repo.updated_at),
       updatedAtRaw: repo.pushed_at || repo.updated_at,
-      linesOfCode: bytes > 0 ? estimateLines(bytes) : undefined,
-      technologies,
+      linesOfCode: codeBytes(langMap) > 0 ? estimateLines(codeBytes(langMap)) : undefined,
+      technologies: isPrivate ? langOnly : technologies,
       stackLanguages: stackLanguagesFromMap(langMap),
       isPrivate,
     };

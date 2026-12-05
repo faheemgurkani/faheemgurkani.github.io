@@ -1,4 +1,5 @@
 import { blogData } from "./portfolio-data"
+import { safeHttpUrl } from "./url"
 
 export type BlogPost = (typeof blogData.posts)[number] & {
   source?: "Medium" | "Substack"
@@ -141,11 +142,11 @@ async function fetchRssViaRss2Json(
       readTime: estimateReadTime(stripHtml(raw)),
       excerpt: excerpt ? `${excerpt}${excerpt.length >= 180 ? "…" : ""}` : "No excerpt available.",
       tags,
-      href: (item.link || "").split("?")[0],
+      href: safeHttpUrl((item.link || "").split("?")[0]) ?? "",
       source,
       publishedAt: item.pubDate ? new Date(item.pubDate).toISOString() : undefined,
     }
-  })
+  }).filter((post) => post.href !== "")
 }
 
 /** Prefer Medium when the same piece exists on both platforms. */

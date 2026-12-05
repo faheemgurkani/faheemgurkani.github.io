@@ -37,6 +37,17 @@ const SUBSTACK_RSS = "https://therepresentationmanifold.substack.com/feed"
 const RSS2JSON = "https://api.rss2json.com/v1/api.json"
 const PLATFORM_LABELS = new Set(["medium", "substack"])
 
+/** Only allow absolute http(s) URLs into the published JSON. */
+function safeHttpUrl(raw) {
+  if (!raw || typeof raw !== "string") return undefined
+  try {
+    const u = new URL(raw.trim())
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : undefined
+  } catch {
+    return undefined
+  }
+}
+
 function stripHtml(html) {
   return html
     .replace(/<[^>]+>/g, " ")
@@ -118,11 +129,11 @@ async function fetchSource(rssUrl, source) {
       readTime: estimateReadTime(stripHtml(raw)),
       excerpt: excerpt ? `${excerpt}${excerpt.length >= 180 ? "…" : ""}` : "No excerpt available.",
       tags,
-      href: (item.link || "").split("?")[0],
+      href: safeHttpUrl((item.link || "").split("?")[0]),
       source,
       publishedAt: item.pubDate ? new Date(item.pubDate).toISOString() : undefined,
     }
-  })
+  }).filter((post) => post.href)
 }
 
 async function main() {
